@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EduBoard — Student Progress Dashboard</title>
+
+    <!-- Font and icons -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard" id="top">
+
+        <!-- =========================
+         SIDEBAR NAVIGATION
+         ========================= -->
+        <nav class="sidebar" aria-label="Primary">
+            <div class="brand">
+                <h1>EduBoard</h1>
+            </div>
+
+            <ul class="nav-list" role="menu">
+                <li role="none"><a role="menuitem" href="#dashboard" class="nav-link"><i class="fa-solid fa-house"
+                            aria-hidden="true"></i><span>Dashboard</span></a></li>
+                <li role="none"><a role="menuitem" href="#subjects" class="nav-link"><i class="fa-solid fa-book"
+                            aria-hidden="true"></i><span>Subjects</span></a></li>
+                <li role="none"><a role="menuitem" href="#attendance" class="nav-link"><i
+                            class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Attendance</span></a></li>
+                <li role="none"><a role="menuitem" href="#profile" class="nav-link"><i class="fa-solid fa-user"
+                            aria-hidden="true"></i><span>Profile</span></a></li>
+                <li role="none"><a role="menuitem" href="#settings" class="nav-link"><i class="fa-solid fa-gear"
+                            aria-hidden="true"></i><span>Settings</span></a></li>
+            </ul>
+
+            <footer class="sidebar-footer">
+                <p>© <span id="year">2025</span> EduBoard</p>
+            </footer>
+        </nav>
+
+        <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+        <main class="main" id="main" tabindex="-1">
+
+            <!-- Header / Top navbar -->
+            <header class="topbar" role="banner">
+                <div class="topbar-left">
+                    <button class="skip-link"><a href="#main">Skip to content</a></button>
+                    <h2 class="screen-title">Student Dashboard</h2>
+                </div>
+
+                <div class="topbar-right" aria-hidden="false">
+                    <div class="notifications" title="Notifications" aria-label="Notifications">
+                        <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                        <span class="notif-count" aria-hidden="true">3</span>
+                    </div>
+                    <div class="avatar" aria-hidden="false" title="Student avatar">SR</div>
+                </div>
+            </header>
+
+            <!-- Sections: hidden by default, shown via :target -->
+            <!-- Dashboard (default visible with .show-default) -->
+            <section id="dashboard" class="panel show-default" aria-labelledby="dashboard-heading">
+                <header class="panel-header">
+                    <h3 id="dashboard-heading">Welcome, Sai Rutwika</h3>
+                </header>
+
+                <!-- Overview cards -->
+                <section class="cards" aria-label="Overview cards">
+                    <article class="card" role="article" aria-labelledby="gpa-title">
+                        <h4 id="gpa-title">GPA</h4>
+                        <p class="big">8.9</p>
+                    </article>
+
+                    <article class="card" role="article" aria-labelledby="att-title">
+                        <h4 id="att-title">Attendance</h4>
+                        <p class="big">92%</p>
+                    </article>
+
+                    <article class="card" role="article" aria-labelledby="due-title">
+                        <h4 id="due-title">Assignments Due</h4>
+                        <p class="big">3</p>
+                    </article>
+
+                    <article class="card" role="article" aria-labelledby="cred-title">
+                        <h4 id="cred-title">Total Credits</h4>
+                        <p class="big">24</p>
+                    </article>
+                </section>
+
+                <!-- Progress table -->
+                <section class="panel-block progress-block" aria-labelledby="prog-heading">
+                    <h4 id="prog-heading">Subject Progress</h4>
+                    <div class="table-wrap" role="table" aria-label="Subject progress">
+                        <div class="table-row table-head" role="row">
+                            <div class="cell">Subject</div>
+                            <div class="cell">Completion</div>
+                        </div>
+
+                        <!-- Row 1 -->
+                        <div class="table-row" role="row">
+                            <div class="cell">Web Development</div>
+                            <div class="cell">
+                                <div class="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"
+                                    role="progressbar" aria-label="Web Development progress">
+                                    <div class="progress-fill" style="width:80%"><span class="sr-only">80%</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="table-row" role="row">
+                            <div class="cell">Data Structures</div>
+                            <div class="cell">
+                                <div class="progress" role="progressbar" aria-label="Data Structures progress"
+                                    aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-fill" style="width:65%"><span class="sr-only">65%</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3 -->
+                        <div class="table-row" role="row">
+                            <div class="cell">Database Systems</div>
+                            <div class="cell">
+                                <div class="progress" role="progressbar" aria-label="Database Systems progress"
+                                    aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-fill" style="width:90%"><span class="sr-only">90%</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 4 -->
+                        <div class="table-row" role="row">
+                            <div class="cell">Python Programming</div>
+                            <div class="cell">
+                                <div class="progress" role="progressbar" aria-label="Python Programming progress"
+                                    aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-fill" style="width:75%"><span class="sr-only">75%</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Deadlines -->
+                <section class="panel-block" aria-labelledby="ddl-heading">
+                    <h4 id="ddl-heading">Upcoming Deadlines</h4>
+                    <ul class="deadlines" role="list">
+                        <li><span class="badge">Nov 05</span><span class="ddl-text">HTML Project Submission</span></li>
+                        <li><span class="badge">Nov 10</span><span class="ddl-text">CSS Mini Project</span></li>
+                        <li><span class="badge">Nov 15</span><span class="ddl-text">Database Quiz</span></li>
+                    </ul>
+                </section>
+            </section>
+
+            <!-- Subjects -->
+            <section id="subjects" class="panel" aria-labelledby="subjects-heading">
+                <header class="panel-header">
+                    <h3 id="subjects-heading">Subjects</h3>
+                </header>
+                <article class="panel-block">
+                    <ul class="subject-list" role="list">
+                        <li><strong>Web Development</strong>
+                            <p class="muted">HTML, CSS, Responsive Design</p>
+                        </li>
+                        <li><strong>Data Structures</strong>
+                            <p class="muted">Arrays, Trees, Graphs</p>
+                        </li>
+                        <li><strong>Database Systems</strong>
+                            <p class="muted">SQL, Normalization</p>
+                        </li>
+                        <li><strong>Python Programming</strong>
+                            <p class="muted">Scripting, OOP, Libraries</p>
+                        </li>
+                        <li><strong>Computer Networks</strong>
+                            <p class="muted">OSI, TCP/IP</p>
+                        </li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- Attendance -->
+            <section id="attendance" class="panel" aria-labelledby="attendance-heading">
+                <header class="panel-header">
+                    <h3 id="attendance-heading">Attendance</h3>
+                </header>
+                <article class="panel-block">
+                    <div class="att-grid">
+                        <div class="att-card">
+                            <h4>Total Classes</h4>
+                            <p class="big">120</p>
+                        </div>
+                        <div class="att-card">
+                            <h4>Attended</h4>
+                            <p class="big">110</p>
+                        </div>
+                        <div class="att-card">
+                            <h4>Percentage</h4>
+                            <p class="big">92%</p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Profile -->
+            <section id="profile" class="panel" aria-labelledby="profile-heading">
+                <header class="panel-header">
+                    <h3 id="profile-heading">Student Profile</h3>
+                </header>
+                <article class="panel-block profile-card" aria-labelledby="profile-name">
+                    <div class="profile-left" role="img" aria-label="Profile avatar">SR</div>
+                    <div class="profile-right">
+                        <h4 id="profile-name">Sai Rutwika</h4>
+                        <p><strong>Roll No:</strong> 22CS001</p>
+                        <p><strong>Email:</strong> <a href="mailto:rutwika@example.com">sairutwika1408@gmail.com</a></p>
+                        <p><strong>College:</strong> Ravindra engineering ollege Engineering College</p>
+                        <p><strong>Department:</strong> Computer Science(AI)</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Settings -->
+            <section id="settings" class="panel" aria-labelledby="settings-heading">
+                <header class="panel-header">
+                    <h3 id="settings-heading">Settings</h3>
+                </header>
+                <article class="panel-block">
+                    <ul class="settings-list">
+                        <li>Change Password</li>
+                        <li>Notification Preferences</li>
+                        <li>Privacy Settings</li>
+                    </ul>
+                </article>
+            </section>
+
+            
+        </main>
+    </div>
+
+    
+</body>
+
+</html>
